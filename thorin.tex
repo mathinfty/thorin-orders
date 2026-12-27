@@ -1,0 +1,1017 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,top=27mm,bottom=28mm,left=30mm,right=30mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,booktabs}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Sharp stochastic orders for beta-prime Thorin laws and powers of Tricomi functions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\im}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\B}{\mathrm B}
+\newcommand{\U}[2]{U_{#1,#2}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\lr}{\mathrm{lr}}
+\newcommand{\HH}{\,{}_2F_1}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\raggedbottom
+\title[Stochastic orders for beta-prime Thorin laws]{Sharp stochastic orders for beta-prime Thorin laws\\ and powers of Tricomi functions}
+\date{27 December 2026}
+\thanks{Anonymous research draft. AI tools assisted with the mathematical development,
+writing and checks. The manuscript awaits peer review. The literature
+review cannot establish priority.}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{abstract}
+Let $G_{a,b}$ have the normalized Thorin measure of a beta-prime
+law with parameters $a,b>0$. For $A>a$ we prove that $G_{a,b}$
+precedes $G_{A,b}$ in likelihood-ratio order exactly when $b\le 1/2$,
+and in stochastic order exactly when $b\le 1$. For $b>1/2$ the density
+ratio $f_{A,b}/f_{a,b}$ has exactly one minimum. The case $b=1/2$
+settles the conjecture of Ferreira and Simon in Remark~5(b) of their
+paper on beta-prime convolution. We also order the absolute values
+of Askey--Wimp--Kerov variables by likelihood ratio over the full
+parameter range. For every real $r>1$ we prove logarithmic complete
+monotonicity of $U(a,c,x)^r/U(ra,c,x)$ for $0\le c\le1$. This proves the
+sufficient direction of Ferreira and Simon's doubling conjecture. For $c>1$ we obtain complete
+monotonicity up to $1+\min(ra+1,a+2)$, and up to $ra+2$ for
+integer $r$. For $c<0$ the exact range of
+positive exponents restoring complete monotonicity under $x\mapsto
+x^\alpha$ is $\alpha\le 1/\min(1-c,2)$. The argument uses two positive
+integrals for the same Tricomi product and a comparison of the
+logarithmic derivatives of solutions of Kummer's equation.
+\end{abstract}
+\maketitle
+\markboth{Stochastic orders for beta-prime Thorin laws}
+{Stochastic orders for beta-prime Thorin laws}
+
+\section{Two thresholds for the normalized Thorin law}
+
+For $a,b>0$ let $X_{a,b}$ have the beta-prime density
+$x^{a-1}(1+x)^{-a-b}/\B(a,b)$ on $(0,\infty)$. Write
+$\U{a}{b}(z)=U(a,1-b,z)$, where $U$ is the principal Tricomi
+function, also denoted by $\Psi$. The integral and Laplace transform are
+\begin{equation}\label{eq:lap}
+ U(a,c,x)=\frac1{\Gamma(a)}\int_0^\infty
+     \e^{-xv}v^{a-1}(1+v)^{c-a-1}\dd v,\qquad
+ L_{a,b}(x)=\E\e^{-xX_{a,b}}=\frac{\U{a}{b}(x)}{\U{a}{b}(0)}.
+\end{equation}
+Here $\U{a}{b}(0)=\Gamma(b)/\Gamma(a+b)$. We use the classical
+Stieltjes representation of Ismail and Kelker \cite{IK}, in the
+notation of Ferreira and Simon \cite[formula~(6)]{FS},
+\begin{align}
+ -\frac{\U{a}{b}'(x)}{\U{a}{b}(x)}
+ &=a\int_0^\infty \frac{f_{a,b}(t)}{x+t}\dd t,\label{eq:st}\\
+ f_{a,b}(t)&=
+ \frac{t^{b-1}\e^{-t}}{\Gamma(a+1)\Gamma(a+b)
+   |\U{a}{b}(-t+\im0)|^2},\qquad t>0. \label{eq:dens}
+\end{align}
+The measure $a f_{a,b}(t)\dd t$ is the Thorin measure of $X_{a,b}$.
+Its mass is $a$, as can also be seen by multiplying \eqref{eq:st} by
+$x$ and letting $x\to\infty$. Indeed, scaling $v$ by $1/x$ in
+\eqref{eq:lap} and its derivative gives $-\U{a}{b}'(x)/\U{a}{b}(x)
+\sim a/x$. Write $G_{a,b}$ for a random variable of density $f_{a,b}$.
+The same probability law is the spectral measure in Model~II for
+associated Laguerre polynomials \cite{ILV}. In the density formula
+of Trinh and Trinh \cite[Lemma~2.1]{TT}, set $\alpha=b-1$ and
+$c=a$. The two boundary values are conjugate, so the modulus
+is unchanged.
+
+A stochastic order $X\le_{\st}Y$ means
+$\Prb(X\le t)\ge\Prb(Y\le t)$ at every $t$.
+For positive densities on a common interval, $X\le_{\lr}Y$ means
+that the ratio of the density of $Y$ to that of $X$ is nondecreasing.
+
+The normalization is essential. For $A>a>0$ and fixed $b>0$, Chen
+\cite[Theorem~1]{Chen} proved the pointwise comparison
+$A f_{A,b}>a f_{a,b}$ of the \emph{unnormalized} densities.
+It yields $f_{A,b}(t)/f_{a,b}(t)>a/A$. Theorem~\ref{thm:main}
+determines exactly when the probability laws themselves are ordered.
+
+\filbreak
+\begin{theorem}\label{thm:main}
+Fix $A>a>0$ and $b>0$. Let $R(t)=f_{A,b}(t)/f_{a,b}(t)$. Then
+\[
+ G_{a,b}\le_{\lr}G_{A,b}\quad\Longleftrightarrow\quad b\le\tfrac12,
+ \qquad
+ G_{a,b}\le_{\st}G_{A,b}\quad\Longleftrightarrow\quad b\le1.
+\]
+For $0<b\le1/2$, $R$ is strictly increasing.
+For $b>1/2$, $R$ is strictly decreasing up to a unique minimum and
+strictly increasing thereafter. The changes of sign, read from left
+to right on $(0,\infty)$, are as follows. Here $F_{a,b}$ denotes
+the distribution function of $G_{a,b}$.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+\text{Range}& f_{A,b}-f_{a,b}&F_{A,b}-F_{a,b}\\
+\midrule
+0<b\le1 & -,\ + & -\\
+b>1 & +,\ -,\ + & +,\ -\\
+\bottomrule
+\end{array}
+\]
+There are no additional zeros in the open interval.
+\end{theorem}
+
+For $b=1/2$, Ferreira and Simon \cite[Remark~5(b), p.~14]{FS}
+proved the stochastic comparison for $A=2a$, $0<a<1$, and proposed
+it for arbitrary $A>a>0$.
+In fact, if $W_p$ has the Askey--Wimp--Kerov density
+\[
+ w_p(s)=\frac{1}{\sqrt{2\pi}\,\Gamma(1+p)|D_{-p}(\im s)|^2},
+\]
+then $W_p^2/2$ has law $G_{p/2,1/2}$ for $p>0$
+\cite[Remark~2(c)]{FS}. Thus $|W_p|$ is strictly increasing in
+likelihood-ratio order for $p>0$. We will extend this to all $p>-1$.
+
+\section{Two integrals for the boundary product}
+
+Define
+\begin{equation}\label{eq:S}
+ S_{a,b}(t)=\Gamma(a)\Gamma(a+b)t^{-b}|\U{a}{b}(-t+\im0)|^2,
+ \qquad f_{a,b}(t)=\frac{\e^{-t}}{at S_{a,b}(t)}.
+\end{equation}
+The first identity below is a boundary form of the Erd\'elyi product
+formula for Whittaker functions. In Volkmer
+\cite[Corollary~2.2]{Volkmer} the corresponding indices of $W_{\kappa,\mu}$
+are $\kappa=(1-b)/2-a<1/2$ and $\mu=-b/2$. That formula requires
+$|\arg x|<\pi$ for the multiplier $x$ of the positive argument.
+We derive the identity here to justify the passage to the cut.
+The second integral displays $a$ as a Mellin parameter.
+\begin{lemma}\label{lem:integrals}
+For $a,b,t>0$ put $m=2a+b$. Then
+\begin{align}
+ S_{a,b}(t)&=\int_0^\infty \e^{-tu} k_{a,b}(u)\dd u,\label{eq:K}\\
+ k_{a,b}(u)&=\int_0^u
+ \frac{v^{a+b-1}(u-v)^{a-1}}{(1+(u-2)v)^a}\dd v \notag\\
+ &=u^{m-1}\B(a,a+b)\HH(a,a+b;m;u(2-u)),\qquad u\ne1.\label{eq:gauss}
+\end{align}
+In particular $k_{a,b}$ is locally integrable, including at $u=1$.
+Also
+\begin{equation}\label{eq:Bessel}
+ S_{a,b}(t)=2\int_0^1\frac{q^{a+b/2-1}}{1-q}
+    \exp\!\left(\frac{2qt}{1-q}\right)
+    K_b\!\left(\frac{2\sqrt q\,t}{1-q}\right)\dd q ,
+\end{equation}
+where $K_b(z)=\int_0^\infty\e^{-z\cosh s}\cosh(bs)\dd s$.
+\end{lemma}
+
+\begin{proof}
+First take $x,y>0$ with $xy=1$. Integrating the gamma representation
+of $(1+v)^{-a-b}$ in \eqref{eq:lap} gives the first of the formulas
+\begin{align*}
+ \U{a}{b}(tx)&=\frac{t^b}{\Gamma(a+b)}
+      \int_0^\infty \e^{-tp}\frac{p^{a+b-1}}{(x+p)^a}\dd p,\\
+ \U{a}{b}(ty)&=\frac{y^b}{\Gamma(a)}
+      \int_0^\infty \e^{-ts}\frac{s^{a-1}}{(y+s)^{a+b}}\dd s .
+\end{align*}
+The second follows by rescaling \eqref{eq:lap}.
+Multiply and set $u=p+s$. In the inner integral substitute
+$v=yp/(y+u-p)$, so $p=v(y+u)/(y+v)$. This yields
+\begin{multline}\label{eq:analytic}
+ \Gamma(a)\Gamma(a+b)t^{-b}\U{a}{b}(tx)\U{a}{b}(ty)\\
+  =\int_0^\infty \e^{-tu}
+      \int_0^u\frac{v^{a+b-1}(u-v)^{a-1}}
+      {(1+(u+x+y)v)^a}\dd v\dd u .
+\end{multline}
+Set $x=\e^w,\ y=\e^{-w}$. Both sides are holomorphic in
+$|\Im w|<\pi$. In fact, if $\cosh w$ is real there, it is greater
+than $-1$. The denominator inside the power therefore avoids the
+nonpositive real axis, since $1+(u-2)v=(1-v)^2+v(u-v)>0$ for
+$0<v<u$. On compact subsets of the strip its modulus is bounded
+away from zero on $0\le v\le u$ for bounded $u$, and its real
+part is at least $1$ for all sufficiently large $u$. The remaining
+integral is dominated by a constant times
+$\int_0^\infty \e^{-tu}u^{m-1}\dd u$. This proves the asserted
+continuation. Taking $w=\im\theta$ and letting $\theta\uparrow\pi$
+uses monotone convergence on the right. The two boundary values
+on the left are finite and conjugate, by continuation of Kummer's
+equation at the ordinary point $-t$. This proves \eqref{eq:K} and the integral in \eqref{eq:gauss}.
+The strictly positive integral also excludes zeros of the boundary
+value. Its finiteness implies local integrability of the kernel.
+Putting $v=us$ gives the hypergeometric form by Euler's beta integral.
+
+For \eqref{eq:Bessel}, interchange the positive integrals in
+\eqref{eq:K}. For each fixed $v>0$, $v\ne1$, set
+\[
+ q=\frac{v(u-v)}{1+(u-2)v},\qquad
+ u=\frac{v+q/v-2q}{1-q},\qquad
+ \frac{\dd u}{u-v}=\frac{\dd q}{q(1-q)} .
+\]
+As $u$ runs from $v$ to infinity, $q$ increases from $0$ to $1$.
+The exceptional line $v=1$ is null. The resulting integral is
+\[
+ \int_0^1\frac{q^{a-1}}{1-q}
+     \int_0^\infty v^{b-1}
+       \exp\!\left(-t\,\frac{v+q/v-2q}{1-q}\right)\dd v\dd q .
+\]
+Putting $v=\sqrt q\,\e^s$ and combining the two signs of $s$
+proves \eqref{eq:Bessel}.
+\end{proof}
+
+\begin{remark}
+Since $q^{A-a}<1$ throughout the integral in \eqref{eq:Bessel},
+we have $S_{A,b}<S_{a,b}$ for every $b>0$. This recovers the
+fixed-$b$ comparison of the unnormalized densities. For normalized
+densities the question is how $S_{A,b}/S_{a,b}$ varies with $t$.
+\end{remark}
+
+\section{Proof of the stochastic comparisons}
+
+Write
+\[
+ H(t)=\frac{S_{A,b}(t)}{S_{a,b}(t)},\qquad R(t)=\frac a{A H(t)}.
+\]
+
+\subsection{Likelihood ratios for small second shape}
+We first give the proof of the conjectured case $b=1/2$.
+The identity $K_{1/2}(z)=\sqrt{\pi/(2z)}\,\e^{-z}$ turns
+\eqref{eq:Bessel} into
+\begin{equation}\label{eq:half}
+ S_{a,1/2}(t)=\sqrt{\frac\pi t}\int_0^1
+    \frac{q^{a-1}}{\sqrt{1-q}}\,
+    \exp\!\left(-t\,\frac{2\sqrt q}{1+\sqrt q}\right)\dd q .
+\end{equation}
+This special case is also a version of the Nicholson integral for a
+product of parabolic cylinder functions \cite{Malyshev,Veestraeten}.
+In the opposite-argument formula of \cite[preprint, p.~5]{Veestraeten}, take
+order $-2a$, arguments $\pm\im\sqrt{2t}$ and put $q=\e^{-2s}$ with
+$s$ the integration variable. The continuation in the argument is
+valid because $\tanh(s/2)$ is bounded for $s\ge0$.
+
+Consequently $H(t)$ is the mean of the strictly increasing function
+$q^{A-a}$ under an exponential tilt by minus another strictly increasing
+function of $q$. Its derivative is minus the covariance of these two
+functions, hence is strictly negative. Positivity of the covariance
+follows by averaging the product of the two increments over two
+independent copies. Thus $R$ is strictly increasing.
+
+For $0<b<1/2$ a Tur\'an inequality replaces the explicit exponential
+in \eqref{eq:half}. The comparison below follows from Baricz
+\cite[Theorem~2, (4.4)--(4.5)]{Baricz}, since
+$h'=z(K_{b-1}K_{b+1}/K_b^2-1)$ by the Bessel recurrences.
+We include a short proof.
+\begin{lemma}\label{lem:ric}
+If $0<b\le1/2$ and $h(z)=-zK_b'(z)/K_b(z)$, then $h'(z)\ge1$ for
+$z>0$, with strict inequality if $b<1/2$.
+\end{lemma}
+\begin{proof}
+The modified Bessel equation gives
+$h'=(h^2-b^2-z^2)/z$. Put $D(z)=(z^2+z+b^2)^{1/2}$.
+Then $D'\ge1$, strictly for $b<1/2$, and
+\[
+ (h-D)'=\frac{h+D}{z}(h-D)+1-D'.
+\]
+Since $h>0$ and $h(z)\sim z$ at infinity by the standard
+large-argument estimate for $K_b$ and its derivative
+\cite[\S10.40]{NIST}, the integrating factor gives
+\[
+ h(z)-D(z)=\int_z^\infty (D'(v)-1)
+       \exp\!\left(-\int_z^v\frac{h(s)+D(s)}s\dd s\right)\dd v\ge0.
+\]
+The endpoint term vanishes because $(h+D)/z\ge1$ and $h-D=O(z)$.
+Substituting into the equation for $h'$ proves the claim.
+\end{proof}
+
+Set $r=\sqrt q$, $z=2rt/(1-r^2)$ and $\Phi(r,t)=\e^{rz}K_b(z)$.
+Since $t\partial_t\log\Phi=rz-h(z)$, differentiation at fixed $t$ gives
+\begin{equation}\label{eq:rr}
+ \partial_r(t\partial_t\log\Phi)
+ =\frac{\partial z}{\partial r}
+    \left(\frac{2r}{1+r^2}-h'(z)\right)<0\qquad (0<r<1).
+\end{equation}
+For $t_2>t_1$, the ratio $\Phi(\sqrt q,t_2)/\Phi(\sqrt q,t_1)$ is
+strictly decreasing in $q$. Under the probability measure obtained by
+normalizing the integrand of $S_{a,b}(t_1)$ in \eqref{eq:Bessel},
+reweighting by this ratio strictly decreases the mean of $q^{A-a}$.
+This follows from the same covariance argument, with opposite
+monotonicities. Hence $H(t_2)<H(t_1)$ for every $0<b\le1/2$.
+
+\subsection{A single peak for the Gauss kernels}
+
+\begin{lemma}\label{lem:peak}
+If $b\ge1/2$, then $k_{A,b}/k_{a,b}$ is strictly increasing on $(0,1)$
+and strictly decreasing on $(1,\infty)$. It tends to $1$ from both
+sides at $u=1$.
+\end{lemma}
+\begin{proof}
+For $0<u<1$, the argument $z=u(2-u)$ increases from $0$ to $1$.
+In the Gauss series in \eqref{eq:gauss} consecutive coefficients
+have ratio
+\[
+ \frac{(n+a)(n+a+b)}{(n+1)(n+2a+b)}.
+\]
+This is strictly increasing in $a$. Indeed, the logarithmic derivative
+is $1/(n+a)+1/(n+a+b)-2/(n+2a+b)>0$.
+Thus the coefficient ratios of the series at $A$ and $a$ increase
+with the index. The Biernacki--Krzy\.z criterion \cite[\S1]{KVZ} gives strict increase
+of the quotient in $z$. Equivalently, apply the covariance argument to
+the index with weights proportional to the denominator terms. The extra power $u^{2(A-a)}$
+is increasing as well. At $u=1$ the zero-balanced Gauss expansion
+\cite[formula~15.8.10]{NIST} gives
+\[
+ k_{a,b}(u)=-2\log|1-u|+O(1).
+\]
+In particular, the two limiting ratios are $1$.
+
+For $u>1$ put $J_a(u)=\sqrt{u-1}\,k_{a,b}(u)$ and $m=2a+b$.
+The Gauss equation
+\[
+ z(1-z)y''+[m-(m+1)z]y'-a(a+b)y=0
+\]
+under $z=u(2-u)$ and multiplication by $u^{m-1}\sqrt{u-1}$
+gives, for $u\ne2$,
+\begin{equation}\label{eq:J}
+ J_a''+\left(\frac2u+\frac{2m}{u(u-2)}\right)J_a'
+ +\left(\frac1{4(u-1)^2}-\frac{b^2}{u(u-2)}\right)J_a=0 .
+\end{equation}
+The function $J_a$ is positive and analytic through $u=2$.
+The first two coefficients of the Gauss series give
+\begin{equation}\label{eq:at2}
+ \frac{J_a'(2)}{J_a(2)}
+ =\frac12+\frac{m-1}2-\frac{2a(a+b)}m
+ =\frac{b^2}{2m}>0 .
+\end{equation}
+At a zero of $J_a'$ in $(1,2)$, equation \eqref{eq:J} gives
+$J_a''<0$. Such a zero would force a downward crossing of $J_a'$,
+incompatible with \eqref{eq:at2} since every zero there has the same
+orientation. On $(2,\infty)$ every zero would instead have $J_a''>0$,
+because
+\[
+ \frac{b^2}{u(u-2)}
+ \ \ge\ \frac1{4u(u-2)}
+ \ >\ \frac1{4(u-1)^2}.
+\]
+This also contradicts \eqref{eq:at2}. We conclude that $J_a'>0$
+throughout $(1,\infty)$.
+
+Set $M=2A+b$ and $T=J_A/J_a$. At $u=2$,
+$T'(2)/T(2)=b^2/(2M)-b^2/(2m)<0$.
+At any zero of $T'$ away from $2$, subtracting the equations for
+$J_A$ and $J_a$ gives
+\[
+ T''=-\frac{2(M-m)}{u(u-2)}\,\frac{J_a'}{J_a}\,T .
+\]
+This is positive to the left of $2$ and negative to its right.
+Again the orientation of every possible zero, together with
+$T'(2)<0$, excludes all zeros. Thus $T$ is strictly decreasing
+on $(1,\infty)$.
+\end{proof}
+
+\subsection{Passage through the Laplace transform}
+Karp, Vishnyakova and Zhang \cite[preprint, Theorem~2.6 and p.~6]{KVZ}
+establish a general principle for passing unimodality to ratios of
+integral transforms, including Laplace transforms. Here we use two
+moment conditions to prove strict curvature at every stationary point.
+\begin{lemma}\label{lem:lapratio}
+For $b\ge1/2$, every stationary point of $H$ satisfies $H''<0$.
+In particular there is at most one stationary point.
+\end{lemma}
+\begin{proof}
+Suppose $H'(t_0)=0$ and set
+$D(u)=k_{A,b}(u)-H(t_0)k_{a,b}(u)$.
+The zeroth and first moments of $\e^{-t_0u}D(u)\dd u$ vanish
+by \eqref{eq:K}. All differentiated integrals converge, by comparison
+with the transforms at $t_0/2$. The kernel ratio tends to zero at $0$ by \eqref{eq:gauss}, so
+$D$ is negative near zero. Its value at the point $u=1$ is immaterial.
+It must change sign at least twice. With only one change at $\alpha$,
+the integral against $u-\alpha$ would be strictly positive.
+By Lemma~\ref{lem:peak} there are precisely two changes, at
+$\alpha<\beta$, with signs $-,+,-$. Therefore
+\[
+ S_{a,b}(t_0)H''(t_0)
+ =\int_0^\infty (u-\alpha)(u-\beta)\e^{-t_0u}D(u)\dd u<0 ,
+\]
+since the affine terms integrate to zero. Two such strict local
+maxima would require an intervening stationary minimum.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+From \eqref{eq:S}, the finite value of $\U{a}{b}$ at zero and
+$U(a,1-b,z)\sim z^{-a}$ at infinity on the upper bank of the cut
+\cite[\S\S13.2 and 13.7]{NIST} give
+\begin{equation}\label{eq:Rlimits}
+ R(0+)=\frac{\Gamma(A+b)\Gamma(a+1)}
+               {\Gamma(A+1)\Gamma(a+b)},\qquad
+ R(+\infty)=+\infty .
+\end{equation}
+Strict log-convexity of $\Gamma$ shows that $R(0+)$ is less than,
+equal to, or greater than $1$ according as $b<1$, $b=1$, or $b>1$.
+
+For $1/2<b<1$, the connection formula at zero
+\cite[formula~13.2.42]{NIST} gives
+\[
+ \frac{\U{a}{b}(-t+\im0)}{\U{a}{b}(0)}
+  =1+\frac{\Gamma(-b)}{\Gamma(b)}
+       \frac{\Gamma(a+b)}{\Gamma(a)}\e^{\im\pi b}t^b+o(t^b).
+\]
+The product $\Gamma(-b)\cos(\pi b)$ is positive in this range,
+and $\Gamma(a+b)/\Gamma(a)$ is strictly increasing in $a$.
+Thus $H(t)>H(0+)$ for all sufficiently small $t>0$.
+For $b\ge1$, \eqref{eq:Rlimits} and
+$\int_0^\infty R(t)f_{a,b}(t)\dd t=1$ show that $R(t)<1$
+somewhere, so again $H(t)>H(0+)$ somewhere.
+Since $H(+\infty)=0$, Lemma~\ref{lem:lapratio} gives a unique
+maximum of $H$ when $b>1/2$. Taking reciprocals proves the stated
+shape of $R$.
+
+Now \eqref{eq:Rlimits}, the shape of $R$, and equality of the
+two total masses give the density sign changes in the theorem.
+With one density crossing, integration from the two endpoints gives
+$F_{A,b}-F_{a,b}<0$ throughout. With two crossings this difference
+is positive at the first, negative at the second and strictly
+decreasing between them, so it has exactly one zero.
+\end{proof}
+
+\subsection{The full Askey--Wimp--Kerov family}
+The comparison at $b=1/2$ extends beyond the range of positive
+Thorin masses. The density $w_p$ is defined for $p>-1$, and
+$w_0$ is the standard normal density \cite[formula~(3.2)]{BBLS}.
+
+\begin{corollary}\label{cor:awk}
+If $-1<p<P$, then $w_P(x)/w_p(x)$ is strictly increasing on
+$(0,\infty)$. In particular $|W_p|\le_{\lr}|W_P|$.
+\end{corollary}
+\begin{proof}
+For $\alpha>-1/2$ and $t\ge0$ put
+\[
+ B_\alpha(t)=\frac{\e^{-t}}{\sqrt{2\pi}\,w_{2\alpha}(\sqrt{2t})},
+ \qquad \phi(q)=\frac{2\sqrt q}{1+\sqrt q}.
+\]
+When $\alpha>0$, the density transformation from $W_{2\alpha}$ to
+$G_{\alpha,1/2}$ and \eqref{eq:half} give
+\[
+ B_\alpha(t)=\alpha\int_0^1
+       q^{\alpha-1}(1-q)^{-1/2}\e^{-t\phi(q)}\dd q .
+\]
+Subtract its value at zero before continuing in $\alpha$. The result
+for every $\alpha>-1/2$ is
+\begin{equation}\label{eq:negative}
+ B_\alpha(t)=
+ \frac{\Gamma(\alpha+1)\sqrt\pi}{\Gamma(\alpha+1/2)}
+ +\alpha\int_0^1\frac{q^{\alpha-1}}{\sqrt{1-q}}
+      \bigl(\e^{-t\phi(q)}-1\bigr)\dd q .
+\end{equation}
+Indeed, the integrand gains a factor $O(\sqrt q)$ at zero, so the
+right side is real analytic in $\alpha$ on that interval. The
+left side is real analytic there as well, by the expression for $w_p$
+and the entire dependence of $D_\nu$ on $\nu$ \cite[\S12.2]{NIST}.
+For real order the squared modulus equals the product at conjugate
+arguments.
+
+Set $\alpha=p/2$ and $\beta=P/2$. We need
+$B_\beta/B_\alpha$ strictly decreasing. The case $0<\alpha<\beta$
+was proved in \S3.1. For $\alpha\le0\le\beta$ the claim follows
+because $B_\gamma'$ has sign $-\operatorname{sgn}\gamma$ by
+\eqref{eq:negative}. Finally suppose $\alpha<\beta<0$. Then
+\[
+ \frac{B_\beta'(t)}{B_\alpha'(t)}=
+ \frac{\beta}{\alpha}\,
+ \frac{\int_0^1 q^{\beta-1}\phi(q)(1-q)^{-1/2}\e^{-t\phi(q)}\dd q}
+      {\int_0^1 q^{\alpha-1}\phi(q)(1-q)^{-1/2}\e^{-t\phi(q)}\dd q}.
+\]
+This ratio lies in $(0,1)$ and is strictly decreasing by the
+covariance argument from \S3.1. In contrast,
+$B_\beta(0)/B_\alpha(0)>1$ by strict log-convexity of $\Gamma$.
+The ratio $B_\beta(t)/B_\alpha(t)$ is the weighted mean of that
+initial ratio with weight $B_\alpha(0)$ and the derivative ratios
+on $[0,t]$ with weights $B_\alpha'(s)\dd s$. It is thus strictly
+greater than $B_\beta'(t)/B_\alpha'(t)$. Differentiating the ratio
+now proves the claim.
+\end{proof}
+
+\section{Logarithmic complete monotonicity of power quotients}
+
+A smooth function $g$ on $(0,\infty)$ is completely monotone (CM)
+if $(-1)^n g^{(n)}\ge0$ for all $n\ge0$.
+A positive function $Q$ is logarithmically completely monotone (LCM)
+if $-(\log Q)'$ is CM. In that case $Q^\lambda$ is CM for all
+$\lambda>0$, by induction using
+$-(Q^\lambda)'=\lambda Q^\lambda[-(\log Q)']$.
+We use closure of the CM class under products, positive integrals
+when finite, and finite pointwise limits. These follow from
+Bernstein's theorem \cite{SSV}. A Bernstein function $g$ is a
+nonnegative smooth function with CM derivative. If $g>0$, then
+$f\circ g$ is CM for every CM function $f$. Indeed,
+$\e^{-s g}$ is LCM for $s\ge0$, so the assertion follows by writing
+$f$ as a Laplace transform.
+
+\filbreak
+\begin{theorem}\label{thm:power}
+For $A>a>0$ set
+\[
+ Q_{a,A,c}(x)=\frac{U(a,c,x)^{A/a}}{U(A,c,x)},\qquad x>0 .
+\]
+Throughout the range $c\le 1+\min(A,a+2)$,
+\[
+ Q_{a,A,c}\text{ is CM}\quad\Longleftrightarrow\quad
+ Q_{a,A,c}\text{ is LCM}\quad\Longleftrightarrow\quad c\ge0 .
+\]
+Complete monotonicity holds also for $0\le c\le 1+\min(A+1,a+2)$,
+and for $0\le c\le A+2$ whenever $A/a$ is an integer.
+For $0\le c<1$ the function $Q_{a,A,c}/Q_{a,A,c}(0)$ is the Laplace
+transform of a compound Poisson distribution with a completely
+monotone L\'evy density.
+\end{theorem}
+
+For $A=2a$, the range $0\le c\le1$ is the sufficient direction of
+Ferreira and Simon's Conjecture~2 \cite[p.~26]{FS}. They proved
+complete monotonicity for several cases in $1/2\le c\le1$
+\cite[Corollaries~3 and~5]{FS}. For $c=1/2$ and $0<a\le1$ they
+also obtained logarithmic complete monotonicity and the compound
+Poisson representation \cite[Corollary~4 and Remark~5(c)]{FS}.
+Their Corollary~7 excludes $c<0$ in the doubling case.
+Mao and Tian \cite[Corollary~3.3]{MT} obtained complete monotonicity for
+$0<a\le1/2$ and $1/2\le c<1$. For $1/2<c<1$ the multiplicative
+identity in \cite[Conjecture~1]{FS}, proved in \cite{Davis}, implies
+complete monotonicity for every $a>0$ by self-decomposability.
+The endpoints follow by continuity.
+
+The necessity of $c\le1$ in the unrestricted doubling conjecture
+already fails. The examples in \cite[APP-0077]{Pudim} take $a$ a
+positive integer and $c=2a+1$. Kao \cite[Theorems~1--3]{Kao} proved
+complete monotonicity at $(a,c)=(1,2)$ and throughout
+$\max(a+1,2a)\le c\le 2a+1$, and gave an obstruction using zeros of
+the denominator. For $c>1$ the ranges given here are sufficient for complete monotonicity.
+We leave the optimal upper endpoints for fixed $a,A$ undetermined.
+
+\subsection{The beta-prime range}
+Let $b=1-c>0$. Write $P_p(x)=-(\log U(p,c,x))'$ for the moment.
+Equations \eqref{eq:st} and \eqref{eq:S} give
+\begin{align}
+ -(\log Q_{a,A,c})'(x)
+ &=A\left(\frac{P_a(x)}a-\frac{P_A(x)}A\right)\notag\\
+ &= A\int_0^\infty
+        \frac{F_{a,b}(t)-F_{A,b}(t)}{(x+t)^2}\dd t .
+ \label{eq:CD}
+\end{align}
+The second equality follows by integration by parts. The distribution
+function difference vanishes at zero and is bounded at infinity. For $0<b\le1$ the integrand is
+positive by Theorem~\ref{thm:main}, and $(x+t)^{-2}$ is CM in $x$.
+This proves the LCM assertion for $0\le c<1$. The case $c=1$ follows
+by continuity of \eqref{eq:lap} and its $x$-derivative in $c$ at every
+$x>0$.
+
+For $0<b\le1$, let $D_b(t)=F_{a,b}(t)-F_{A,b}(t)$. By Tonelli's
+theorem and \eqref{eq:CD},
+\begin{equation}\label{eq:CP}
+ \log\frac{Q_{a,A,c}(0)}{Q_{a,A,c}(x)}
+ =\int_0^\infty(1-\e^{-xs})\,\ell(s)\dd s,\qquad
+ \ell(s)=A\int_0^\infty \e^{-ts}D_b(t)\dd t .
+\end{equation}
+This is a completely monotone density. Its total mass is
+$\log Q_{a,A,c}(0)<\infty$, by monotone convergence and
+$Q_{a,A,c}(\infty)=1$. Formula \eqref{eq:CP} therefore gives the
+claimed compound Poisson law.
+
+For $b>1$, the finite first moment $\E X_{p,b}=p/(b-1)$ gives
+$P_p(0+)=p/(b-1)$, hence $Q_{a,A,c}'(0+)=0$. On the other hand,
+\[
+ Q_{a,A,c}(0)=
+ \frac{\Gamma(b)^{A/a-1}\Gamma(A+b)}{\Gamma(a+b)^{A/a}}>1
+ =Q_{a,A,c}(\infty)
+\]
+by strict convexity of $\log\Gamma$. A nonincreasing convex function
+whose right derivative at zero is zero must be constant. Thus the
+quotient cannot be CM for $c<0$.
+
+For two identical summands, Ferreira and Simon
+\cite[Proposition~7]{FS} proved the usual stochastic comparison
+with $X_{2a,b}$ exactly when $b\le1$. The following factorization
+uses arbitrary first shapes and an independent summand.
+
+\begin{corollary}\label{cor:sum}
+Let $n\ge2$, $a_i>0$, and $A=\sum_i a_i$. For $0<b\le1$ there is
+an identity in law
+\[
+ X_{a_1,b}+\cdots+X_{a_n,b}\ \overset{\mathrm d}=\ X_{A,b}+Y,
+\]
+where the summands on each side are independent and $Y$ is compound
+Poisson with completely monotone L\'evy density. For $b>1$ no such
+factorization with independent nonnegative $Y$ is possible.
+\end{corollary}
+\begin{proof}
+The Laplace transforms satisfy
+\[
+ \frac{\prod_i L_{a_i,b}(x)}{L_{A,b}(x)}
+   =\prod_i\left[
+     \frac{Q_{a_i,A,1-b}(x)}{Q_{a_i,A,1-b}(0)}
+           \right]^{a_i/A}.
+\]
+The positive case follows from \eqref{eq:CP}. In the other case the
+ratio has derivative zero at zero and limit strictly less than $1$
+at infinity, by the preceding strict gamma inequality for each
+factor. It cannot be a Laplace transform of a probability law.
+\end{proof}
+
+\subsection{Beyond the finite normalization at zero}
+The next comparison uses Kummer's equation in a range where the
+beta-prime integral no longer normalizes to a probability law.
+Fix $c>1$ and put $d=c-1$. For $p\ge d$ let
+$u_p(x)=U(p,c,x)$, $P_p=-u_p'/u_p$ and $h_p=P_p/p$.
+By Kummer's transformation \cite[formula~13.2.40]{NIST},
+$u_p(x)=x^{-d}U(p-d,1-d,x)$. Thus, by \eqref{eq:st},
+\begin{equation}\label{eq:omega}
+ P_p(x)=\int_{[0,\infty)}\frac{\omega_p(\dd t)}{x+t},\qquad
+ \omega_p=
+ \begin{cases}
+ d\delta_0+(p-d)f_{p-d,d}(t)\dd t,&p>d,\\
+ d\delta_0,&p=d .
+ \end{cases}
+\end{equation}
+The second case uses $U(0,1-d,x)=1$.
+In particular, the mass of $\omega_p$ is $p$.
+
+\begin{lemma}\label{lem:h}
+If $d\le a<A$, the difference $h_a-h_A$ is CM.
+\end{lemma}
+\begin{proof}
+First, for $y\ge1$ the dilation quotient $u_p(xy)/u_p(x)$ is LCM
+because
+\[
+ yP_p(xy)-P_p(x)=
+ \int_{[0,\infty)}\frac{(y-1)t}{(xy+t)(x+t)}\,\omega_p(\dd t).
+\]
+Second, Kummer's equation $x u_p''+(c-x)u_p'-p u_p=0$ and
+\eqref{eq:omega} imply
+\begin{equation}\label{eq:square}
+ xP_p(x)^2=xP_p'(x)+(c-x)P_p(x)+p
+ =\int_{[0,\infty)}
+ \left(\frac{d+t}{x+t}+\frac{t}{(x+t)^2}\right)\omega_p(\dd t).
+\end{equation}
+In particular $xh_p(x)^2$ is CM.
+
+Set $V=h_a-h_A$ and $m=(a+A)/2$. The two Riccati equations give
+\[
+ V'=\bigl(1-c/x+m(h_a+h_A)\bigr)V
+       -\frac{A-a}{2}(h_a^2+h_A^2).
+\]
+Here the symmetric coefficient $m$ makes the forcing term a sum
+of squares. Multiply by
+$\e^{-x}x^c u_a(x)^{m/a}u_A(x)^{m/A}$ and integrate from $x$ to
+infinity. The endpoint term vanishes because $u_p(x)\sim x^{-p}$
+and $h_p(x)\sim x^{-1}$. Rescaling the integration variable by $x$
+now gives
+\begin{align*}
+ V(x)=\frac{A-a}2\int_1^\infty
+ &\e^{-x(y-1)}y^{c-1}
+ \prod_{p\in\{a,A\}}\left(\frac{u_p(xy)}{u_p(x)}\right)^{m/p}\\
+ &\hspace{8mm}{}\cdot xy\bigl(h_a(xy)^2+h_A(xy)^2\bigr)\dd y .
+\end{align*}
+For each fixed $y\ge1$ all factors are CM by the preceding observations.
+The integral is finite by the identity for $V$, hence is CM.
+\end{proof}
+
+For $d>a$ we will use a closure property of generalized Stieltjes
+functions. Write $T_p$ for a gamma variable with shape $p$ and unit rate.
+
+\begin{lemma}\label{lem:stieltjes}
+Let $T$ be nonnegative with all moments finite and let $q>0$.
+Then $x\mapsto\E(1+T/x)^q$ is CM. If $q\le2$ it is LCM.
+\end{lemma}
+\begin{proof}
+For each $t\ge0$, $(1+t/x)^q$ is LCM, since its negative
+logarithmic derivative is $qt/[x(x+t)]$. Averaging proves the CM
+assertion. To show the second claim, put $v=q/2$. For $0<v<1$,
+direct beta integration gives
+\[
+ \left(1+\frac{t}{x}\right)^v
+  =1+\frac{\sin(\pi v)}{\pi}
+       \int_0^t\left(\frac{t-y}{y}\right)^v\frac{\dd y}{x+y}.
+\]
+This follows on putting $y=ts/(1+s)$ and using partial fractions.
+Thus $(1+t/x)^v$ is Stieltjes, also for $v=1$. Squaring and averaging
+gives a generalized Stieltjes function of order two, i.e., a
+nonnegative constant plus a positive mixture of $(x+y)^{-2}$. Indeed,
+\[
+ \frac1{x+y}=\int_y^\infty\frac{\dd u}{(x+u)^2},\qquad
+ \frac1{(x+y)(x+z)}
+  =\int_0^1\frac{\dd u}{(x+uy+(1-u)z)^2}.
+\]
+The Steutel--Kristiansen theorem in the form of
+\cite[Theorem~2.1]{BKP} gives logarithmic complete monotonicity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:power}]
+Since $-(\log Q_{a,A,c})'=A(h_a-h_A)$, Lemma~\ref{lem:h} settles
+the range $1<c\le a+1$. Put $r=A/a$, and define
+\[
+ H_p(x)=x^pU(p,c,x)=\E(1+T_p/x)^{d-p},\qquad
+ Q_{a,A,c}(x)=\frac{H_a(x)^r}{H_A(x)},
+\]
+by \eqref{eq:lap}. For $a<d\le A$, $1/H_A$ is LCM because its
+negative logarithmic derivative equals
+$A/x-P_A(x)=\int t/[x(x+t)]\,\omega_A(\dd t)$ by \eqref{eq:omega}.
+Apply Lemma~\ref{lem:stieltjes} to $H_a$. This proves the LCM
+assertion for $d-a\le2$ and the CM assertion for integer $r$.
+
+It remains to handle $A<d\le A+1$ when either $d-a\le2$ or $r$ is an
+integer. Put $q=d-A\in(0,1]$, $q_p=d-p$, and
+\[
+ B_p(x)=\frac{x^q(H_p(x)-1)}p
+       =q_p\int_0^1 \E\!\left[
+       x^{q-1}(1+sT_{p+1}/x)^{q_p-1}\right]\dd s ,
+ \qquad p\in\{a,A\}.
+\]
+Here we integrated the derivative of $(1+sT_p/x)^{q_p}$ and used
+$\E[T_p g(T_p)]=p\E[g(T_{p+1})]$. We claim that $B_A$ and $B_a-B_A$
+are CM. Couple the gamma variables by adding an independent $T_{A-a}$
+to $T_{a+1}$ to obtain $T_{A+1}$. Set $v=\min(q_a,1)$ and
+$y=sT_{a+1}\le z=sT_{A+1}$. The two integrands before expectation,
+apart from the prefactors, are
+\[
+ x^{q-v}(x+y)^{v-1}(1+y/x)^{q_a-v},
+ \qquad
+ (x+z)^{q-v}(x+z)^{v-1}\cdot 1.
+\]
+All factors are CM and the first product dominates the second
+factor by factor with CM differences. Indeed,
+$(x+u)^{-\lambda}-(x+w)^{-\lambda}$ is CM for $0\le u\le w$,
+$\lambda\ge0$, and $(1+y/x)^{q_a-v}-1$ is CM because $(1+y/x)^{q_a-v}$ is
+CM with limit $1$ at infinity.
+Telescoping the product difference and using $q_a>q_A$ proves the claim.
+
+Now $x^q H_A(x)=\E(x+T_A)^q$ is a positive Bernstein function,
+so its reciprocal is CM \cite[Chapter~3]{SSV}. Finally,
+\begin{align*}
+ x^q(H_a^r-H_A)
+ &= A(B_a-B_A)\\
+ &\quad + ar B_a\int_0^1
+       \bigl[(1+s(H_a-1))^{r-1}-1\bigr]\dd s .
+\end{align*}
+The integrand is CM. For integer $r$ this follows by expansion in
+$H_a-1$. For $q_a\le2$, the function $1+s(H_a-1)$ is LCM by
+Lemma~\ref{lem:stieltjes} applied to $T_a$ multiplied by an independent
+Bernoulli variable of mean $s$. Its positive power is CM with limit
+$1$ at infinity. Multiplication by $1/(x^q H_A)$ now gives the
+complete monotonicity of $Q_{a,A,c}-1$.
+\end{proof}
+
+\subsection{A restriction uniform in the first shape}
+Theorem~\ref{thm:power} gives complete monotonicity for every $a>0$
+at fixed $r=A/a>1$ and $0\le c\le2$. This conclusion fails for every
+fixed $c>3$ when $a$ is sufficiently small. To prove this, put
+$d=c-1>2$ and $\epsilon=(a\Gamma(d))^{1/d}$. For $p=a,ra$, we have
+\[
+ H_p(\epsilon x)=1+\frac{\Gamma(d)}
+  {\Gamma(p)(\epsilon x)^{d-p}}+o(1),\qquad a\downarrow0 ,
+\]
+at every $x>0$. Indeed, for $2\le k\le d$ and $u,v\ge0$,
+\[
+ 0\le(u+v)^k-u^k-v^k
+ \le C_d(u^{k-1}v+uv^{k-1})
+\]
+by the mean value theorem on the larger summand. Use $k=d-p$,
+$u=\epsilon x$, $v=T_p$ and $\E T_p^{k-1}=\Gamma(d-1)/\Gamma(p)$.
+After division by $u^k$ the error is $O(a/\epsilon+\epsilon)$.
+Here $p\in\{a,ra\}$, $1/\Gamma(p)\sim p$ and
+$(\epsilon x)^p\to1$. Thus
+\[
+ Q_{a,ra,c}(\epsilon x)\ \longrightarrow\
+       \frac{(1+x^{-d})^r}{1+r x^{-d}} .
+\]
+If a sequence $a\downarrow0$ gave CM quotients, this limit would
+be CM. Its Laplace representation would give a holomorphic extension
+$L$ to the open right half-plane. On the connected domain
+$\{\Re z>0,\ |z|>1\}$ use the principal logarithm for $z^{-d}$.
+Since $|z^{-d}|<1$, the function $(1+z^{-d})^r$ is also single-valued
+and holomorphic there. The identity theorem would yield
+\[
+ (1+r z^{-d})L(z)=(1+z^{-d})^r.
+\]
+At $z=r^{1/d}\e^{\im\pi/d}$ the two sides are $0$ and $(1-1/r)^r$,
+a contradiction.
+
+\section{The optimal change of variable for negative \texorpdfstring{$c$}{c}}
+
+In the range $c<0$ the power quotient fails to be CM.
+The two density crossings in Theorem~\ref{thm:main} give an exact
+remedy by a power of the argument.
+
+\begin{theorem}\label{thm:alpha}
+Let $A>a>0$, $b=1-c>1$ and $\alpha>0$. The following are equivalent.
+\begin{enumerate}
+\item $x\mapsto Q_{a,A,c}(x^\alpha)$ is completely monotone.
+\item $x\mapsto Q_{a,A,c}(x^\alpha)$ is logarithmically completely monotone.
+\item $\alpha\le 1/\min(b,2)$.
+\end{enumerate}
+\end{theorem}
+
+We continue to write $P_p=-(\log U(p,c,\cdot))'$.
+Set
+\[
+ \rho(t)=f_{A,b}(t)-f_{a,b}(t),\qquad
+ B(y)=\int_0^y\frac{\rho(t)}t\dd t,\qquad
+ V(x)=\frac{P_a(x)}a-\frac{P_A(x)}A.
+\]
+The Stieltjes representation \eqref{eq:st} at $x=0+$ gives
+$\E[G_{p,b}^{-1}]=1/(b-1)$ for all $p>0$, so
+$\int_0^\infty\rho(t)/t\dd t=0$. If $t_1<t_2$ are the zeros of
+$\rho$, then $B$ is positive up to a single zero $y_0\in(t_1,t_2)$
+and negative thereafter. Moreover,
+\begin{equation}\label{eq:Bmass}
+ B(y)=-\int_y^\infty\frac{\rho(t)}t\dd t,\qquad
+ \int_0^\infty |B(y)|\dd y\le\int_0^\infty|\rho(t)|\dd t,\qquad
+ \int_0^\infty B(y)\dd y=0 .
+\end{equation}
+These identities also give an order on reciprocals. In fact,
+$G_{a,b}^{-1}\le_{\mathrm{cx}}G_{A,b}^{-1}$, where the subscript
+means comparison of expectations of convex functions whenever
+the expectations exist. To see this,
+the density difference for the reciprocals has signs $+,-,+$.
+Subtract from a convex test function the affine line through its
+values at the two crossings. The line integrates to zero against
+the difference by equality of masses and means. The residual has
+the same weak signs as the density difference.
+
+\begin{lemma}\label{lem:scaled}
+The function $V(x)/x^{\min(b,2)-1}$ is CM for $x>0$.
+\end{lemma}
+\begin{proof}
+Write $G(s)=\int_0^\infty \e^{-sy}B(y)\dd y$.
+Since $B$ has signs $+,-$ and integrates to zero, subtracting
+$\e^{-sy_0}$ from the exponential shows that $G(s)>0$ for $s>0$.
+Using $\int\rho(t)/t\dd t=0$ and integrating by parts gives
+\begin{equation}\label{eq:bs}
+ \frac{V(x)}x
+ =\int_0^\infty\frac{\rho(t)}{t(x+t)}\dd t
+ =\int_0^\infty\frac{B(y)}{(x+y)^2}\dd y
+ =\int_0^\infty \e^{-xs}sG(s)\dd s .
+\end{equation}
+Absolute convergence follows from \eqref{eq:Bmass}.
+This proves the lemma when $b\ge2$.
+
+Suppose $1<b<2$. We first show that $B(y)/y^{b-1}$ is decreasing
+on $(0,y_0)$. In \eqref{eq:Bessel}, the $t$-dependent part of the
+integrand for $\e^t t^b S_{A,b}(t)$ is
+\[
+ t^b\exp\!\left(\frac{1+q}{1-q}t\right)K_b(z),
+ \qquad z=\frac{2\sqrt q\, t}{1-q}.
+\]
+Its logarithmic derivative equals
+\[
+ \frac{1+q-2\sqrt q\,K_{b-1}(z)/K_b(z)}{1-q}>0
+\]
+by the derivative formula for $z^bK_b(z)$ \cite[\S10.29]{NIST}.
+Indeed $K_{b-1}(z)\le K_b(z)$ follows from the defining integral,
+and $1+q-2\sqrt q>0$ on $(0,1)$.
+By \eqref{eq:S}, $f_{A,b}(t)/t^{b-1}$ is therefore decreasing.
+For $0<t<t_1$ the function
+\[
+ w(t)=t^{1-b}\rho(t)
+      =t^{1-b}f_{A,b}(t)\left(1-\frac1{R(t)}\right)
+\]
+is a product of two positive decreasing functions by
+Theorem~\ref{thm:main}. For $0<y<t_1$ we now have
+$B(y)/y^{b-1}=\int_0^1 v^{b-2}w(yv)\dd v$, which decreases in
+$y$. On $(t_1,y_0)$, $B$ itself is positive and decreasing.
+
+We claim that $K(s)=s^bG(s)$ is strictly increasing. On compact
+subintervals of $s>0$, $y\e^{-sy}$ is bounded uniformly in $y\ge0$.
+Thus \eqref{eq:Bmass} allows differentiation and gives
+\[
+ s^{1-b}K'(s)=\int_0^\infty \e^{-sy}(b-sy)B(y)\dd y .
+\]
+If $b/s\ge y_0$, split $b-sy=(b-sy_0)+s(y_0-y)$.
+The first contribution is nonnegative because $G(s)>0$, and the
+second is positive pointwise away from the crossing. If $b/s<y_0$,
+put $\eta=B(b/s)/(b/s)^{b-1}>0$. Subtract $\eta y^{b-1}$ from
+$B(y)$ inside the integral. This leaves it unchanged since
+$\int_0^\infty \e^{-sy}(b-sy)y^{b-1}\dd y=0$.
+The new factor has the same signs as $b-sy$ by the preceding
+monotonicity up to $y_0$ and negativity of $B$ afterwards.
+
+Finally, let $\lambda=2-b\in(0,1)$. Since $K(0+)=0$ by
+\eqref{eq:Bmass}, \eqref{eq:bs} and Tonelli's theorem give
+\begin{align*}
+ \frac{V(x)}{x^{b-1}}
+  &=x^\lambda\int_0^\infty \e^{-xs}s^{\lambda-1}K(s)\dd s\\
+  &=\int_0^\infty\Gamma(\lambda,xt)\,K'(t)\dd t.
+\end{align*}
+The upper incomplete gamma function
+$\Gamma(\lambda,xt)=\int_{xt}^\infty\e^{-u}u^{\lambda-1}\dd u$
+is CM in $x$ because its negative derivative
+$t^\lambda x^{\lambda-1}\e^{-xt}$ is CM. The lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alpha}]
+Put $m=\min(b,2)$. If $0<\alpha\le1/m$, then
+\[
+ -\frac{\mathrm d}{\mathrm dx}\log Q_{a,A,c}(x^\alpha)
+ =\alpha A x^{\alpha m-1}
+     \frac{V(x^\alpha)}{(x^\alpha)^{m-1}}
+\]
+is CM by Lemma~\ref{lem:scaled}, using the closure of the CM class
+under composition with the Bernstein function $x^\alpha$
+\cite[Chapter~3]{SSV}.
+
+Conversely, $\rho(t)=O(t^{b-1})$ at zero by \eqref{eq:dens}.
+In the first integral of \eqref{eq:bs}, the part $0<t<1$ is
+bounded in absolute value by a constant times
+$\int_0^1 t^{b-2}/(x+t)\dd t$, and the remaining part is bounded
+uniformly in $x$. Thus $V(x)=O(x^{m-1})$ at zero if $b\ne2$,
+while $V(x)=O(x\log(1/x))$ if $b=2$.
+For $\alpha>1/m$ the derivative of $Q_{a,A,c}(x^\alpha)$
+therefore tends to zero at the origin. Its endpoint values are
+distinct and finite by \S4.1. Such a function cannot be both
+nonincreasing and convex.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Baricz}
+\'A.~Baricz, \emph{Bounds for Tur\'anians of modified Bessel functions},
+Expo. Math. \textbf{33} (2015), 223--251,
+\href{https://arxiv.org/abs/1202.4853v2}{arXiv:1202.4853v2}.
+\bibitem{BBLS}
+S.~T. Belinschi, M.~Bo\.zejko, F.~Lehner and R.~Speicher,
+\emph{The normal distribution is $\boxplus$-infinitely divisible},
+Adv. Math. \textbf{226} (2011), 3677--3698,
+\href{https://arxiv.org/abs/0910.4263v2}{arXiv:0910.4263v2}.
+\bibitem{BKP}
+C.~Berg, S.~Koumandos and H.~L. Pedersen,
+\emph{Nielsen's beta function and some infinitely divisible distributions},
+Math. Nachr. \textbf{294} (2021), 426--449,
+\href{https://arxiv.org/abs/1905.04131v2}{arXiv:1905.04131v2}.
+\bibitem{Chen}
+J.~Chen, \emph{Generalized gamma convolution factors of beta prime laws},
+preprint, 20 December 2026, \href{https://doi.org/10.5281/zenodo.25437828}{Zenodo 25437828}.
+\bibitem{Davis}
+C.~Davis (curator), \emph{Ferreira--Simon's conjecture}, analytic proof
+and formalization of the beta-prime self-convolution identity,
+\href{https://itsdavis.com/solved-conjectures/results/ferreira-simon-beta-prime/}{Solved Conjectures}, 2026.
+\bibitem{FS}
+R.~A.~C. Ferreira and T.~Simon, \emph{Convolution of beta prime distribution},
+Trans. Amer. Math. Soc. \textbf{376} (2023), 855--890,
+\href{https://doi.org/10.1090/tran/8748}{doi:10.1090/tran/8748}.
+References to pages, formulas and remarks use
+\href{https://arxiv.org/abs/2108.09244v2}{arXiv:2108.09244v2}.
+\bibitem{IK}
+M.~E.~H. Ismail and D.~H. Kelker, \emph{Special functions, Stieltjes
+transforms and infinite divisibility}, SIAM J. Math. Anal.
+\textbf{10} (1979), 884--901,
+\href{https://doi.org/10.1137/0510083}{doi:10.1137/0510083}.
+\bibitem{ILV}
+M.~E.~H. Ismail, J.~Letessier and G.~Valent,
+\emph{Linear birth and death models and associated Laguerre and Meixner
+polynomials}, J. Approx. Theory \textbf{55} (1988), 337--348,
+\href{https://doi.org/10.1016/0021-9045(88)90100-1}{doi:10.1016/0021-9045(88)90100-1}.
+\bibitem{Kao}
+M.-C.~Kao, \emph{A doubling quotient of Tricomi functions.
+The Ferreira--Simon conjecture fails, as stated, for $c>1$},
+preprint, 30 November 2026,
+\href{https://doi.org/10.5281/zenodo.24686469}{Zenodo 24686469}.
+\bibitem{KVZ}
+D.~Karp, A.~Vishnyakova and Y.~Zhang, \emph{Unimodality preservation
+by ratios of functional series and integral transforms},
+Results Math. \textbf{80} (2025), article~112,
+\href{https://arxiv.org/abs/2408.01755v2}{arXiv:2408.01755v2}.
+\bibitem{Malyshev}
+C.~Malyshev, \emph{A Nicholson-type integral for the product of two
+parabolic cylinder functions $D_\nu(x)D_\nu(-x)$ at $\Re\nu<0$},
+Integral Transforms Spec. Funct. \textbf{14} (2003), 139--148,
+\href{https://doi.org/10.1080/1065246031000074371}{doi:10.1080/1065246031000074371}.
+\bibitem{MT}
+Z.-X.~Mao and J.-F.~Tian, \emph{Complete monotonicity of Laplace transform
+ratios. Density criteria for self-decomposability and additive decomposition},
+preprint, 18 November 2026, \href{https://arxiv.org/abs/2611.24348}{arXiv:2611.24348}.
+\bibitem{NIST}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10}{Chapter~10},
+\href{https://dlmf.nist.gov/12}{Chapter~12},
+\href{https://dlmf.nist.gov/13}{Chapter~13} and
+\href{https://dlmf.nist.gov/15}{Chapter~15}.
+\bibitem{Pudim}
+D.~S.~P. Salazar and Pudim AI,
+\emph{A Laplace-Positivity Calculus for Special-Function Inequalities
+and Source Problems}, version v022, 23 June 2026,
+\href{https://github.com/pudim-project/pudim-ai-demo-zetalaw/blob/main/theory/versions/v022/THEORY_v022.tex\#L11531-L11557}{APP-0077}.
+\bibitem{SSV}
+R.~L.~Schilling, R.~Song and Z.~Vondra\v{c}ek, \emph{Bernstein Functions.
+Theory and Applications}, second ed., De Gruyter, 2012,
+\href{https://doi.org/10.1515/9783110269338}{doi:10.1515/9783110269338}.
+\bibitem{TT}
+H.~D. Trinh and K.~D. Trinh, \emph{Beta Laguerre ensembles in global
+regime}, Osaka J. Math. \textbf{58} (2021), 435--450,
+\href{https://arxiv.org/abs/1907.12267}{arXiv:1907.12267}.
+\bibitem{Veestraeten}
+D.~Veestraeten, \emph{Some integral representations and limits for
+(products of) the parabolic cylinder function}, Integral Transforms
+Spec. Funct. \textbf{27} (2016), 64--77,
+\href{https://arxiv.org/abs/1505.01948v2}{arXiv:1505.01948v2}.
+\bibitem{Volkmer}
+H.~Volkmer, \emph{The modulus of Whittaker functions},
+\href{https://arxiv.org/abs/1608.04780}{arXiv:1608.04780}, 2016.
+\end{thebibliography}
+\end{document}
